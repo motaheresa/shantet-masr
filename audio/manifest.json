@@ -1,0 +1,114 @@
+{
+  "ezayak-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "ازيك. ازيك عامل ايه؟"
+  },
+  "ezayak-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "كيف حالك. كيف حالك؟ وش لونك؟"
+  },
+  "3ayez-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "عايز. عايز اشرب مية"
+  },
+  "3ayez-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "ابغى. ابغى اشرب موية"
+  },
+  "dlwa2ty-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "دلوقتي. تعالى دلوقتي"
+  },
+  "dlwa2ty-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "الحين. تعال الحين"
+  },
+  "eh-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "ايه. بتعمل ايه؟"
+  },
+  "eh-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "وش. وش تسوي؟"
+  },
+  "leh-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "ليه. ليه اتاخرت؟"
+  },
+  "leh-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "ليش. ليش تاخرت؟"
+  },
+  "fen-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "فين. الكورة فين؟"
+  },
+  "fen-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "وين. وين الكورة؟"
+  },
+  "keda-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "كده. اعملها كده"
+  },
+  "keda-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "كذا. سوها كذا"
+  },
+  "kwayes-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "كويس. الاكل ده كويس"
+  },
+  "kwayes-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "زين. الاكل هذا زين"
+  },
+  "awy-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "اوي. حلو اوي"
+  },
+  "awy-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "مرة. حلو مرة"
+  },
+  "beta3y-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "بتاعي. الشنطة دي بتاعتي"
+  },
+  "beta3y-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "حقي. الشنطة هذي حقي"
+  },
+  "3arabeya-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "عربية. ركبنا العربية"
+  },
+  "3arabeya-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "سيارة. ركبنا السيارة"
+  },
+  "shwaya-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "شوية. استنى شوية"
+  },
+  "shwaya-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "شوي. انتظر شوي"
+  },
+  "mesh-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "مش. انا مش جعان"
+  },
+  "mesh-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "مو. انا مو جوعان"
+  },
+  "mashy-eg.mp3": {
+    "voice": "ar-EG-SalmaNeural",
+    "text": "ماشي. ماشي، نتقابل بكرة"
+  },
+  "mashy-sa.mp3": {
+    "voice": "ar-SA-HamedNeural",
+    "text": "طيب. طيب، نتقابل بكرة"
+  }
+}
