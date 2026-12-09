@@ -123,22 +123,39 @@
   let voices = [];
   const loadVoices = () => { voices = "speechSynthesis" in window ? speechSynthesis.getVoices() : []; };
   if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.addEventListener("voiceschanged", loadVoices); }
-  function bestArabicVoice() {
+  function bestArabicVoice(lang = "ar-EG") {
     const ar = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("ar"));
     const natural = (v) => /natural|online|neural/i.test(v.name);
-    return ar.find((v) => v.lang === "ar-EG" && natural(v))
+    return ar.find((v) => v.lang === lang && natural(v))
       || ar.find(natural)
       || ar.find((v) => /google/i.test(v.name))
-      || ar.find((v) => v.lang === "ar-EG")
+      || ar.find((v) => v.lang === lang)
       || ar[0] || null;
   }
-  function speak(text, btn) {
+  // النطق: ملف صوت متولد بedge-tts (audio/<id>-eg.mp3 او -sa.mp3)، ولو مش موجود نرجع لصوت المتصفح
+  let currentAudio = null;
+  function play(file, text, lang, btn) {
+    if (currentAudio) currentAudio.pause();
+    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    $$(".listen.playing").forEach((x) => x.classList.remove("playing"));
+    const a = new Audio(file);
+    currentAudio = a;
+    btn.classList.add("playing");
+    const done = () => btn.classList.remove("playing");
+    let fell = false;
+    const fallback = () => { if (fell) return; fell = true; done(); speak(text, btn, lang); };
+    a.onended = done;
+    a.onerror = fallback;
+    const p = a.play();
+    if (p && p.catch) p.catch((e) => { if (e && e.name !== "AbortError") fallback(); });
+  }
+  function speak(text, btn, lang = "ar-EG") {
     if (!("speechSynthesis" in window)) return toast("المتصفح ده مش بيدعم النطق");
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    const v = bestArabicVoice();
+    const v = bestArabicVoice(lang);
     if (v) u.voice = v;
-    u.lang = v ? v.lang : "ar-EG";
+    u.lang = v ? v.lang : lang;
     u.rate = 0.85;
     btn.classList.add("playing");
     u.onend = u.onerror = () => btn.classList.remove("playing");
@@ -163,17 +180,19 @@
       const w = D.words[i], done = st.learned.includes(w.id);
       $("#flash").innerHTML = `
         <div class="w">${w.eg}</div><div class="m">${w.meaning}</div>
-        <button class="listen" id="l-say">اسمعها <span class="wave"><i></i><i></i><i></i><i></i></span></button>
         <div class="cmp">
-          <div class="eg"><small>في مصر</small><span class="big">${w.eg}</span><div>${w.egEx}</div></div>
-          <div class="sa"><small>في السعودية</small><span class="big">${w.sa}</span><div>${w.saEx}</div></div>
+          <div class="eg"><small>في مصر</small><span class="big">${w.eg}</span><div>${w.egEx}</div>
+            <button class="listen" id="l-say-eg">اسمعها بالمصري <span class="wave"><i></i><i></i><i></i><i></i></span></button></div>
+          <div class="sa"><small>في السعودية</small><span class="big">${w.sa}</span><div>${w.saEx}</div>
+            <button class="listen" id="l-say-sa">اسمعها بالسعودي <span class="wave"><i></i><i></i><i></i><i></i></span></button></div>
         </div>
         <div class="flash-actions">
           <button class="btn ghost small" id="l-prev">السابقة</button>
           <button class="btn teal" id="l-ok" ${done ? "disabled" : ""}>${done ? "حفظتها قبل كده" : "حفظتها"}</button>
           <button class="btn ghost small" id="l-next">الجاية</button>
         </div>`;
-      $("#l-say").onclick = (e) => speak(w.egEx, e.currentTarget);
+      $("#l-say-eg").onclick = (e) => play(`audio/${w.id}-eg.mp3`, `${w.eg}. ${w.egEx}`, "ar-EG", e.currentTarget);
+      $("#l-say-sa").onclick = (e) => play(`audio/${w.id}-sa.mp3`, `${w.sa.split("/")[0].trim()}. ${w.saEx}`, "ar-SA", e.currentTarget);
       $("#l-prev").onclick = () => { i = (i - 1 + D.words.length) % D.words.length; draw(); };
       $("#l-next").onclick = () => { i = (i + 1) % D.words.length; draw(); };
       $("#l-ok").onclick = () => {

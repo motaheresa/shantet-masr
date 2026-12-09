@@ -1,0 +1,35 @@
+# بيولد ملفات النطق (audio/*.mp3) بedge-tts كل ما الكلمات في js/data.js تتغير، وبيرفعها على main
+name: Generate audio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "js/data.js"
+      - "tools/make-audio.py"
+      - ".github/workflows/audio.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: audio
+  cancel-in-progress: false
+
+jobs:
+  audio:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install edge-tts
+      - run: python tools/make-audio.py
+      - name: Commit audio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add audio
+          if git diff --cached --quiet; then echo "no changes"; else git commit -m "توليد ملفات النطق" && git push; fi
