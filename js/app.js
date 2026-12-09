@@ -118,8 +118,10 @@
   }
 
   // ---------- اللهجة ----------
-  function speak(text, btn) {
-    if (!("speechSynthesis" in window)) return toast("المتصفح ده مش بيدعم النطق");
+  // النطق: صوت Google Translate (translate_tts)، ولو فشل نرجع لصوت المتصفح
+  let currentAudio = null;
+  function browserSpeak(text, btn) {
+    if (!("speechSynthesis" in window)) return toast("مقدرناش نشغل الصوت دلوقتي");
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
     const vs = speechSynthesis.getVoices();
@@ -129,6 +131,20 @@
     btn.classList.add("playing");
     u.onend = u.onerror = () => btn.classList.remove("playing");
     speechSynthesis.speak(u);
+  }
+  function speak(text, btn) {
+    if (currentAudio) { currentAudio.pause(); currentAudio = null; }
+    const url = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=" + encodeURIComponent(text);
+    const a = new Audio(url);
+    currentAudio = a;
+    btn.classList.add("playing");
+    const done = () => btn.classList.remove("playing");
+    let failed = false;
+    const fallback = () => { if (failed) return; failed = true; done(); browserSpeak(text, btn); };
+    a.onended = done;
+    a.onerror = fallback;
+    const p = a.play();
+    if (p && p.catch) p.catch((e) => { if (e && e.name !== "AbortError") fallback(); });
   }
 
   function lahga(main, param) {
