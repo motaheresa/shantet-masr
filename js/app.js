@@ -118,33 +118,32 @@
   }
 
   // ---------- اللهجة ----------
-  // النطق: صوت Google Translate (translate_tts)، ولو فشل نرجع لصوت المتصفح
-  let currentAudio = null;
-  function browserSpeak(text, btn) {
-    if (!("speechSynthesis" in window)) return toast("مقدرناش نشغل الصوت دلوقتي");
+  // النطق بالWeb Speech API: بنختار احسن صوت عربي موجود في المتصفح
+  // الترتيب: مصري طبيعي (زي Salma في Edge) ← عربي طبيعي/اونلاين ← صوت Google العربي ← اي صوت عربي
+  let voices = [];
+  const loadVoices = () => { voices = "speechSynthesis" in window ? speechSynthesis.getVoices() : []; };
+  if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.addEventListener("voiceschanged", loadVoices); }
+  function bestArabicVoice() {
+    const ar = voices.filter((v) => v.lang && v.lang.toLowerCase().startsWith("ar"));
+    const natural = (v) => /natural|online|neural/i.test(v.name);
+    return ar.find((v) => v.lang === "ar-EG" && natural(v))
+      || ar.find(natural)
+      || ar.find((v) => /google/i.test(v.name))
+      || ar.find((v) => v.lang === "ar-EG")
+      || ar[0] || null;
+  }
+  function speak(text, btn) {
+    if (!("speechSynthesis" in window)) return toast("المتصفح ده مش بيدعم النطق");
     speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    const vs = speechSynthesis.getVoices();
-    const v = vs.find((x) => x.lang === "ar-EG") || vs.find((x) => x.lang && x.lang.startsWith("ar"));
+    const v = bestArabicVoice();
     if (v) u.voice = v;
-    u.lang = v ? v.lang : "ar-EG"; u.rate = 0.85;
+    u.lang = v ? v.lang : "ar-EG";
+    u.rate = 0.85;
     btn.classList.add("playing");
     u.onend = u.onerror = () => btn.classList.remove("playing");
     speechSynthesis.speak(u);
-  }
-  function speak(text, btn) {
-    if (currentAudio) { currentAudio.pause(); currentAudio = null; }
-    const url = "https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=ar&q=" + encodeURIComponent(text);
-    const a = new Audio(url);
-    currentAudio = a;
-    btn.classList.add("playing");
-    const done = () => btn.classList.remove("playing");
-    let failed = false;
-    const fallback = () => { if (failed) return; failed = true; done(); browserSpeak(text, btn); };
-    a.onended = done;
-    a.onerror = fallback;
-    const p = a.play();
-    if (p && p.catch) p.catch((e) => { if (e && e.name !== "AbortError") fallback(); });
+    if (!v) toast("مفيش صوت عربي على الجهاز ده، جرب متصفح Edge او Chrome");
   }
 
   function lahga(main, param) {
@@ -446,6 +445,5 @@
     window.scrollTo({ top: 0 });
   }
   window.addEventListener("hashchange", render);
-  if ("speechSynthesis" in window) speechSynthesis.getVoices();
   render();
 })();
